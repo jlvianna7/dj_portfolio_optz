@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ projeto.nome }} | Meu portfólio{% endblock %}
+
+{% block content %}
+    <a class="back-link" href="{% url 'lista_projetos' %}">&larr; Voltar para projetos</a>
+
+    <header>
+        <p class="eyebrow">Projeto</p>
+        <h1 class="project-title">{{ projeto.nome }}</h1>
+    </header>
+
+    <section class="card project-detail">
+        <h2>Detalhes do projeto</h2>
+        <h3>{{ projeto.descricao }}</h3>
+        <p>mais informações sobre o projeto...</p>
+        <dl class="meta">
+            <div>
+                <dt>Tecnologias</dt>
+                <dd>{{ projeto.tecnologias }}</dd>
+            </div>
+        </dl>
+        <a class="btn" href="{{ projeto.link }}" target="_blank" rel="noopener noreferrer">
+            Acessar projeto <span aria-hidden="true">&nearr;</span>
+        </a>
+    </section>
+{% endblock %}

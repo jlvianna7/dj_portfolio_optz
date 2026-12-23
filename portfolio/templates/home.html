@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Home | Meu portfólio{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <p class="eyebrow">Olá, seja bem-vindo</p>
+        <div class="profile-image-container">
+            <img src="{% static 'img/eu_3x4.jpeg' %}" alt="Foto de perfil" class="profile-image" width="150" height="150">
+        </div>
+        <div class="about-me">
+            <h1><span class="highlight">Sobre mim!</span></h1>
+            <p class="lead">Este é um exemplo de portfólio criado com Django.</p>
+        </div>
+    </section>
+
+    <div class="grid-2">
+        <section class="card">
+            <h2>Habilidades</h2>
+            <ul class="skill">
+                {% for habilidade in habilidades %}
+                <li >{{ habilidade.nome }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+            {% if messages %}
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            {% endif %} 
+        <section class="card">
+            <h2>Contatos</h2>
+            <dl class="contacts">
+                <div>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </dl>
+        </section>
+    </div>
+{% endblock %}

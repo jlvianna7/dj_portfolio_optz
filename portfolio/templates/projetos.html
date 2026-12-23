@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Projetos | Meu portfólio{% endblock %}
+
+{% block content %}
+
+    <section class="hero">
+        <p class="eyebrow">Portfólio</p>
+        <h1>Meus Projetos</h1>
+        <p class="lead">Esta é uma lista dos meus projetos desenvolvidos em um passado tão tão.</p>
+    </section>
+
+    <section aria-label="Lista de projetos">
+        <ul class="project-list">
+            {% for projeto in projetos %}
+            <li>
+                <a class="project-link" href="{% url 'detalhes_projeto' id_proj=projeto.id %}">
+                    {{ projeto.titulo }}
+                    <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+{% endblock %}
