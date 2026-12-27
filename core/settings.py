@@ -32,8 +32,11 @@ SECRET_KEY = 'django-insecure-2w7q0r%zglooq6wts8w+9wx@(gt%#_5o)vjo68oc_v9pgm3m9l
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    'dj_portfolio_optz.pythonanywahere.com',
+    'localhost',
+    '127.0.0.1'
+]
 
 # Application definition
 
@@ -76,7 +79,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'core.wsgi.application'
-
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
@@ -124,6 +126,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = '/home/jlvianna/dj_portfolio_optz/static'
 
 
 # Email
